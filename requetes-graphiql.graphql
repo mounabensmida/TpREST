@@ -1,0 +1,63 @@
+# ===== Requete 1 : details d'un livre (etape 5) =====
+query bookDetails {
+  bookById(id: "book-1") {
+    id
+    name
+    pageCount
+    author {
+      id
+      firstName
+    }
+    category {
+      id
+      type
+      description
+    }
+  }
+}
+
+# ===== Requete 2 : auteur par id =====
+query {
+  authorById(id: "author-2") {
+    id
+    firstName
+    lastName
+  }
+}
+
+# ===== Requete 3 : categorie par id =====
+query {
+  categoryById(id: "cat-3") {
+    id
+    type
+    description
+  }
+}
+
+# ===== Mutation 1 : addBook (etape 6) =====
+mutation {
+  addBook(id: "book-6", name: "A", pageCount: 300, authorId: "author-6", categoryId: "cat-1") {
+    id
+    name
+    pageCount
+  }
+}
+
+# ===== Mutation 2 : addAuthor (bonus) =====
+mutation {
+  addAuthor(id: "author-6", firstName: "Jane", lastName: "Doe") {
+    id
+    firstName
+    lastName
+  }
+}
+
+# ===== Verification apres les deux mutations =====
+query {
+  bookById(id: "book-6") {
+    id
+    name
+    author { firstName lastName }
+    category { type }
+  }
+}

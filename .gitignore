@@ -1,0 +1,9 @@
+# Fichiers de build
+# target/
+# (decommentez la ligne ci-dessus si vous ne voulez pas envoyer target/ sur GitHub)
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.log
